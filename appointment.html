@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment – SACHI Kidney & Multi-Speciality Hospital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --ink: #0D1B2A;
+            --ink2: #1C3144;
+            --teal: #0B7A75;
+            --teal-light: #E6F4F3;
+            --teal-mid: #14A89F;
+            --gold: #B8862A;
+            --cream: #F9F7F4;
+            --white: #FFFFFF;
+            --border: #E2E8EC;
+            --text: #2C3E4F;
+            --muted: #607080;
+            --error: #C0392B;
+            --success: #0B7A75;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5vw;
+            height: 68px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .logo-mark svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: .01em;
+            line-height: 1.15
+        }
+
+        .logo-sub {
+            font-size: .68rem;
+            color: var(--muted);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            font-weight: 500
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            list-style: none
+        }
+
+        .nav-links a {
+            font-size: .84rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: .02em;
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--teal)
+        }
+
+        .nav-emergency {
+            color: var(--gold) !important;
+            font-weight: 600 !important
+        }
+
+        .nav-active {
+            color: var(--teal) !important;
+            font-weight: 600 !important
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: #fff !important;
+            padding: .48rem 1.25rem;
+            border-radius: 8px;
+            font-size: .84rem !important;
+            font-weight: 600 !important;
+            transition: background .2s !important
+        }
+
+        .nav-cta:hover {
+            background: #095f5b !important
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            background: var(--ink);
+            padding: 70px 5vw 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -80px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(20, 168, 159, .12) 0%, transparent 70%);
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 134, 42, .07) 0%, transparent 70%);
+        }
+
+        .page-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 680px
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(20, 168, 159, .15);
+            border: 1px solid rgba(20, 168, 159, .3);
+            color: #5DCAA5;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .35rem .85rem;
+            border-radius: 20px;
+            margin-bottom: 1.4rem
+        }
+
+        .hero-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5DCAA5;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.7)
+            }
+        }
+
+        .page-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: .9rem;
+            letter-spacing: -.01em
+        }
+
+        .page-hero h1 span {
+            color: #5DCAA5
+        }
+
+        .page-hero p {
+            font-size: .95rem;
+            color: rgba(255, 255, 255, .58);
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 520px
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: var(--cream);
+            padding: .85rem 5vw;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .breadcrumb a {
+            font-size: .8rem;
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline
+        }
+
+        .breadcrumb span {
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .breadcrumb-sep {
+            font-size: .8rem;
+            color: var(--border)
+        }
+
+        /* MAIN LAYOUT */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 3rem;
+            padding: 60px 5vw;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .form-card-header {
+            background: linear-gradient(135deg, var(--ink) 0%, #1a3a5c 100%);
+            padding: 2rem 2.2rem
+        }
+
+        .form-card-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: .35rem
+        }
+
+        .form-card-header p {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .5);
+            font-weight: 300
+        }
+
+        .form-steps {
+            display: flex;
+            gap: 0;
+            margin-top: 1.5rem
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 600;
+            flex-shrink: 0
+        }
+
+        .step.active .step-num {
+            background: var(--teal-mid);
+            color: #fff
+        }
+
+        .step.done .step-num {
+            background: rgba(20, 168, 159, .25);
+            color: #5DCAA5
+        }
+
+        .step.pending .step-num {
+            background: rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .35)
+        }
+
+        .step-label {
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .step.active .step-label {
+            color: #fff
+        }
+
+        .step.done .step-label {
+            color: #5DCAA5
+        }
+
+        .step.pending .step-label {
+            color: rgba(255, 255, 255, .3)
+        }
+
+        .step-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, .1);
+            margin: 0 6px
+        }
+
+        .step.done .step-line {
+            background: rgba(20, 168, 159, .35)
+        }
+
+        .form-body {
+            padding: 2.2rem
+        }
+
+        /* FORM SECTIONS */
+        .form-section {
+            margin-bottom: 2rem
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0
+        }
+
+        .form-section-title {
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.2rem;
+            padding-bottom: .6rem;
+            border-bottom: 1px solid var(--teal-light);
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+
+        .form-section-title svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr
+        }
+
+        .form-row.triple {
+            grid-template-columns: 1fr 1fr 1fr
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem
+        }
+
+        .field label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: .02em
+        }
+
+        .field label .req {
+            color: var(--error);
+            margin-left: 2px
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: .72rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            color: var(--ink);
+            background: var(--white);
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--teal-mid);
+            box-shadow: 0 0 0 3px rgba(20, 168, 159, .1);
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #B0BEC8;
+            font-weight: 300
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6
+        }
+
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23607080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+            cursor: pointer
+        }
+
+        .field-hint {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: .25rem;
+            font-weight: 300
+        }
+
+        .field-error {
+            font-size: .75rem;
+            color: var(--error);
+            margin-top: .25rem;
+            display: none
+        }
+
+        /* RADIO / CHECKBOX GROUP */
+        .radio-group,
+        .check-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: .2rem
+        }
+
+        .radio-opt,
+        .check-opt {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .5rem .9rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+            font-size: .85rem;
+            color: var(--text);
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .radio-opt:hover,
+        .check-opt:hover {
+            border-color: var(--teal-mid);
+            background: var(--teal-light)
+        }
+
+        .radio-opt input,
+        .check-opt input {
+            display: none
+        }
+
+        .radio-opt.selected,
+        .check-opt.selected {
+            border-color: var(--teal-mid);
+            background: var(--teal-light);
+            color: var(--teal);
+            font-weight: 500
+        }
+
+        .radio-dot,
+        .check-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color .2s, background .2s;
+        }
+
+        .check-box {
+            border-radius: 4px
+        }
+
+        .radio-opt.selected .radio-dot,
+        .check-opt.selected .check-box {
+            border-color: var(--teal-mid);
+            background: var(--teal-mid)
+        }
+
+        .radio-inner {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #fff;
+            display: none
+        }
+
+        .radio-opt.selected .radio-inner {
+            display: block
+        }
+
+        .check-inner {
+            width: 10px;
+            height: 10px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: none
+        }
+
+        .check-opt.selected .check-inner {
+            display: block
+        }
+
+        /* DATE / TIME GRID */
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: .5rem;
+            margin-top: .4rem
+        }
+
+        .time-slot {
+            padding: .5rem;
+            border-radius: 7px;
+            border: 1.5px solid var(--border);
+            text-align: center;
+            font-size: .8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        .time-slot:hover {
+            border-color: var(--teal-mid);
+            background: var(--teal-light);
+            color: var(--teal)
+        }
+
+        .time-slot.selected {
+            border-color: var(--teal-mid);
+            background: var(--teal-mid);
+            color: #fff
+        }
+
+        .time-slot.unavailable {
+            opacity: .38;
+            cursor: not-allowed;
+            pointer-events: none
+        }
+
+        /* SUBMIT */
+        .form-footer {
+            padding: 1.5rem 2.2rem;
+            border-top: 1px solid var(--border);
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem
+        }
+
+        .form-footer-note {
+            font-size: .78rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-weight: 300
+        }
+
+        .form-footer-note svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--muted);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0
+        }
+
+        .btn-submit {
+            background: var(--teal);
+            color: #fff;
+            padding: .8rem 2.2rem;
+            border-radius: 10px;
+            font-size: .95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: background .2s, transform .15s;
+            letter-spacing: .01em;
+        }
+
+        .btn-submit:hover {
+            background: #095f5b;
+            transform: translateY(-1px)
+        }
+
+        .btn-submit svg {
+            width: 17px;
+            height: 17px;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none
+        }
+
+        /* SUCCESS STATE */
+        .success-overlay {
+            display: none;
+            padding: 3rem 2.2rem;
+            text-align: center;
+        }
+
+        .success-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--teal-light);
+            border: 2px solid var(--teal-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .success-circle svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none
+        }
+
+        .success-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: .6rem
+        }
+
+        .success-overlay p {
+            font-size: .92rem;
+            color: var(--muted);
+            line-height: 1.75;
+            font-weight: 300;
+            max-width: 380px;
+            margin: 0 auto 1.8rem
+        }
+
+        .success-ref {
+            display: inline-block;
+            background: var(--teal-light);
+            border: 1px solid var(--teal-mid);
+            border-radius: 8px;
+            padding: .6rem 1.4rem;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--teal);
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--teal);
+            text-decoration: none;
+            border: 1px solid var(--teal);
+            padding: .55rem 1.2rem;
+            border-radius: 8px;
+            transition: background .2s, color .2s
+        }
+
+        .btn-back:hover {
+            background: var(--teal);
+            color: #fff
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            position: sticky;
+            top: 88px
+        }
+
+        .side-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .side-card-header {
+            background: var(--ink);
+            padding: 1.2rem 1.4rem
+        }
+
+        .side-card-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .side-card-header p {
+            font-size: .75rem;
+            color: rgba(255, 255, 255, .45);
+            margin-top: .2rem;
+            font-weight: 300
+        }
+
+        .side-card-body {
+            padding: 1.2rem 1.4rem
+        }
+
+        .side-phone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: .75rem 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .side-phone:last-child {
+            border-bottom: none
+        }
+
+        .side-ph-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--teal-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .side-ph-ico svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none
+        }
+
+        .side-ph-lbl {
+            font-size: .68rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 2px
+        }
+
+        .side-ph-num {
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color .2s
+        }
+
+        .side-ph-num:hover {
+            color: var(--teal)
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: .7rem 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .info-row:last-child {
+            border-bottom: none
+        }
+
+        .info-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--teal-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px
+        }
+
+        .info-ico svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none
+        }
+
+        .info-lbl {
+            font-size: .7rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 3px
+        }
+
+        .info-val {
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.55
+        }
+
+        .spec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem
+        }
+
+        .spec-list li {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            font-size: .85rem;
+            color: var(--text);
+            padding: .45rem 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none
+        }
+
+        .spec-list li svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--teal);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0
+        }
+
+        .emerg-card {
+            background: var(--ink);
+            border-radius: 14px;
+            padding: 1.3rem 1.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .emerg-dot-big {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E6A020;
+            flex-shrink: 0;
+            margin-top: 4px;
+            animation: pulse 1.5s infinite
+        }
+
+        .emerg-card-title {
+            font-size: .8rem;
+            font-weight: 600;
+            color: #E6A020;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: .3rem
+        }
+
+        .emerg-card-body {
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .5);
+            line-height: 1.65;
+            font-weight: 300;
+            margin-bottom: .9rem
+        }
+
+        .emerg-nums {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem
+        }
+
+        .emerg-nums a {
+            font-size: .85rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            transition: color .2s
+        }
+
+        .emerg-nums a:hover {
+            color: #5DCAA5
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            border-top: 1px solid rgba(255, 255, 255, .05);
+            padding: 2rem 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 60px
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .footer-brand span {
+            color: #5DCAA5
+        }
+
+        .footer-copy {
+            font-size: .76rem;
+            color: rgba(255, 255, 255, .3)
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.3rem
+        }
+
+        .footer-links a {
+            font-size: .76rem;
+            color: rgba(255, 255, 255, .38);
+            text-decoration: none;
+            transition: color .2s
+        }
+
+        .footer-links a:hover {
+            color: rgba(255, 255, 255, .8)
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .main-layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                position: static
+            }
+
+            .form-row {
+                grid-template-columns: 1fr
+            }
+
+            .form-row.triple {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center
+            }
+
+            .footer-links {
+                justify-content: center
+            }
+        }
+
+        @media(max-width:500px) {
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .form-row.triple {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    /* MOBILE MENU CSS */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--ink);
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .mobile-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        transform: translateY(-100%);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .mobile-menu-overlay.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 5vw;
+        height: 68px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .menu-close {
+        background: none;
+        border: none;
+        color: var(--ink);
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .mobile-nav-links {
+        list-style: none;
+        padding: 2rem 5vw;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .mobile-nav-links a {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+    }
+    
+    @media(max-width:960px) {
+        .menu-toggle {
+            display: block;
+        }
+        body.menu-open {
+            overflow: hidden;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="logo-mark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" />
+                    <circle cx="12" cy="9" r="2.5" />
+                </svg>
+            </div>
+            <div>
+                <div class="logo-name">SACHI Hospital</div>
+                <div class="logo-sub">Kidney & Multi-Speciality · Tumkur</div>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#specialties">Specialties</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="tel:+918884442161" class="nav-emergency">Emergency</a></li>
+            <li><a href="appointment.html" class="nav-cta nav-active">Book Appointment</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo-name" style="color:var(--ink)">SACHI Hospital</div>
+            <button class="menu-close" aria-label="Close menu" onclick="toggleMenu()">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="index.html#specialties" onclick="toggleMenu()">Specialties</a></li>
+            <li><a href="index.html#contact" onclick="toggleMenu()">Contact</a></li>
+            <li><a href="tel:+918884442161" class="nav-emergency">Emergency</a></li>
+            <li style="margin-top: 1rem;"><a href="appointment.html" class="nav-cta" style="display: inline-block;">Book Appointment</a></li>
+        </ul>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="hero-badge"><span class="hero-dot"></span> Online Booking</div>
+            <h1>Book Your <span>Appointment</span></h1>
+            <p>Fill in the form below and our team will confirm your appointment within 2 hours. For urgent care, call
+                us directly — we're available 24/7.</p>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Book Appointment</span>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-layout">
+
+        <!-- FORM -->
+        <div class="form-card">
+            <div class="form-card-header">
+                <h2>Appointment Request Form</h2>
+                <p>All fields marked with * are required</p>
+                <div class="form-steps">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-num">1</div>
+                        <div class="step-label">Personal</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step pending" id="step2-indicator">
+                        <div class="step-num">2</div>
+                        <div class="step-label">Appointment</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step pending" id="step3-indicator">
+                        <div class="step-num">3</div>
+                        <div class="step-label">Confirm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM BODY -->
+            <div class="form-body" id="form-main">
+
+                <!-- STEP 1: PERSONAL DETAILS -->
+                <div id="step1">
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            Personal Information
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>First Name <span class="req">*</span></label>
+                                <input type="text" id="fname" placeholder="Your first name" autocomplete="given-name">
+                            </div>
+                            <div class="field">
+                                <label>Last Name <span class="req">*</span></label>
+                                <input type="text" id="lname" placeholder="Your last name" autocomplete="family-name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Mobile Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                            </div>
+                            <div class="field">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                                <span class="field-hint">For appointment confirmation</span>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="field">
+                                <label>Age <span class="req">*</span></label>
+                                <input type="number" id="age" placeholder="e.g. 35" min="1" max="120">
+                            </div>
+                            <div class="field">
+                                <label>Gender <span class="req">*</span></label>
+                                <select id="gender">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Blood Group</label>
+                                <select id="bloodgroup">
+                                    <option value="" disabled selected>Select</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <label>Are you a new or existing patient? <span class="req">*</span></label>
+                                <div class="radio-group" id="patient-type">
+                                    <div class="radio-opt selected" data-val="new">
+                                        <div class="radio-dot">
+                                            <div class="radio-inner"></div>
+                                        </div>New Patient
+                                    </div>
+                                    <div class="radio-opt" data-val="existing">
+                                        <div class="radio-dot">
+                                            <div class="radio-inner"></div>
+                                        </div>Existing Patient
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;margin-top:.5rem">
+                        <button class="btn-submit" onclick="goToStep(2)">
+                            Next: Appointment Details
+                            <svg viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: APPOINTMENT DETAILS -->
+                <div id="step2" style="display:none">
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            Select Specialty
+                        </div>
+                        <div class="field">
+                            <label>Department / Specialty <span class="req">*</span></label>
+                            <div class="radio-group" id="specialty-group">
+                                <div class="radio-opt" data-val="urology">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Urology &amp; Nephrology
+                                </div>
+                                <div class="radio-opt" data-val="kidney-stone">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Kidney Stone
+                                </div>
+                                <div class="radio-opt" data-val="prostate">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Prostate Surgery
+                                </div>
+                                <div class="radio-opt" data-val="transplant">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Kidney Transplant
+                                </div>
+                                <div class="radio-opt" data-val="gastro">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Gastroenterology
+                                </div>
+                                <div class="radio-opt" data-val="general">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>General Surgery
+                                </div>
+                                <div class="radio-opt" data-val="pediatric">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Pediatric Surgical
+                                </div>
+                                <div class="radio-opt" data-val="other">
+                                    <div class="radio-dot">
+                                        <div class="radio-inner"></div>
+                                    </div>Other / Not Sure
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                            Preferred Date &amp; Time
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Preferred Date <span class="req">*</span></label>
+                                <input type="date" id="pref-date" min="">
+                            </div>
+                            <div class="field">
+                                <label>Visit Type <span class="req">*</span></label>
+                                <select id="visit-type">
+                                    <option value="" disabled selected>Select type</option>
+                                    <option value="opd">OPD Consultation</option>
+                                    <option value="followup">Follow-up Visit</option>
+                                    <option value="test">Lab / Diagnostic Test</option>
+                                    <option value="procedure">Procedure / Surgery Enquiry</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-bottom:1.2rem">
+                            <label>Preferred Time Slot <span class="req">*</span></label>
+                            <div class="time-grid" id="time-slots">
+                                <div class="time-slot" data-time="09:00">9:00 AM</div>
+                                <div class="time-slot" data-time="09:30">9:30 AM</div>
+                                <div class="time-slot unavailable" data-time="10:00">10:00 AM</div>
+                                <div class="time-slot" data-time="10:30">10:30 AM</div>
+                                <div class="time-slot" data-time="11:00">11:00 AM</div>
+                                <div class="time-slot unavailable" data-time="11:30">11:30 AM</div>
+                                <div class="time-slot" data-time="12:00">12:00 PM</div>
+                                <div class="time-slot" data-time="14:00">2:00 PM</div>
+                                <div class="time-slot" data-time="14:30">2:30 PM</div>
+                                <div class="time-slot" data-time="15:00">3:00 PM</div>
+                                <div class="time-slot unavailable" data-time="15:30">3:30 PM</div>
+                                <div class="time-slot" data-time="16:00">4:00 PM</div>
+                                <div class="time-slot" data-time="16:30">4:30 PM</div>
+                                <div class="time-slot" data-time="17:00">5:00 PM</div>
+                                <div class="time-slot" data-time="17:30">5:30 PM</div>
+                                <div class="time-slot" data-time="18:00">6:00 PM</div>
+                            </div>
+                            <span class="field-hint">Greyed-out slots are already booked. OPD hours: Mon–Sat 9 AM – 7
+                                PM.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            Symptoms &amp; Notes
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <label>Briefly describe your symptoms or reason for visit</label>
+                                <textarea id="symptoms"
+                                    placeholder="e.g. Persistent lower back pain, difficulty urinating, kidney stone detected in scan…"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <label>Do you have any prior reports or scans?</label>
+                                <div class="radio-group" id="reports-group">
+                                    <div class="radio-opt" data-val="yes">
+                                        <div class="radio-dot">
+                                            <div class="radio-inner"></div>
+                                        </div>Yes, I have reports
+                                    </div>
+                                    <div class="radio-opt selected" data-val="no">
+                                        <div class="radio-dot">
+                                            <div class="radio-inner"></div>
+                                        </div>No reports yet
+                                    </div>
+                                </div>
+                                <span class="field-hint">Please bring any previous reports, scans, or prescriptions on
+                                    your visit day.</span>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <label>Preferred communication method</label>
+                                <div class="check-group" id="contact-pref">
+                                    <div class="check-opt selected" data-val="call">
+                                        <div class="check-box"><svg class="check-inner" viewBox="0 0 10 10">
+                                                <polyline points="2 5 4.5 7.5 8 2.5" />
+                                            </svg></div>
+                                        Phone Call
+                                    </div>
+                                    <div class="check-opt" data-val="whatsapp">
+                                        <div class="check-box"><svg class="check-inner" viewBox="0 0 10 10">
+                                                <polyline points="2 5 4.5 7.5 8 2.5" />
+                                            </svg></div>
+                                        WhatsApp
+                                    </div>
+                                    <div class="check-opt" data-val="sms">
+                                        <div class="check-box"><svg class="check-inner" viewBox="0 0 10 10">
+                                                <polyline points="2 5 4.5 7.5 8 2.5" />
+                                            </svg></div>
+                                        SMS
+                                    </div>
+                                    <div class="check-opt" data-val="email">
+                                        <div class="check-box"><svg class="check-inner" viewBox="0 0 10 10">
+                                                <polyline points="2 5 4.5 7.5 8 2.5" />
+                                            </svg></div>
+                                        Email
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;margin-top:.5rem;flex-wrap:wrap;gap:.8rem">
+                        <button class="btn-submit" onclick="goToStep(1)"
+                            style="background:transparent;color:var(--teal);border:1.5px solid var(--teal);">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="19" y1="12" x2="5" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                            Back
+                        </button>
+                        <button class="btn-submit" onclick="goToStep(3)">
+                            Review &amp; Confirm
+                            <svg viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: REVIEW & CONFIRM -->
+                <div id="step3" style="display:none">
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 11l3 3L22 4" />
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                            </svg>
+                            Review Your Appointment
+                        </div>
+                        <div id="review-box"
+                            style="background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1.5rem">
+                            <!-- Filled by JS -->
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <label>Any additional message for our team?</label>
+                                <textarea id="extra-notes"
+                                    placeholder="Optional — anything you'd like the team to know before your visit…"
+                                    style="min-height:80px"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="field">
+                                <div class="check-group">
+                                    <div class="check-opt" id="terms-check" data-val="agree">
+                                        <div class="check-box"><svg class="check-inner" viewBox="0 0 10 10">
+                                                <polyline points="2 5 4.5 7.5 8 2.5" />
+                                            </svg></div>
+                                        I confirm the details above are correct and agree to be contacted by SACHI
+                                        Hospital for appointment confirmation.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-top:.5rem;flex-wrap:wrap;gap:.8rem">
+                        <button class="btn-submit" onclick="goToStep(2)"
+                            style="background:transparent;color:var(--teal);border:1.5px solid var(--teal);">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="19" y1="12" x2="5" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                            Back
+                        </button>
+                        <button class="btn-submit" id="submit-btn" onclick="submitForm()">
+                            Confirm Appointment
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div><!-- end form-body -->
+
+            <!-- SUCCESS STATE -->
+            <div class="success-overlay" id="success-state">
+                <div class="success-circle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                </div>
+                <h3>Appointment Request Sent!</h3>
+                <p>Thank you! Our team will review your request and call you within <strong>2 hours</strong> to confirm
+                    your appointment at SACHI Hospital.</p>
+                <div class="success-ref" id="ref-num">Ref: SACHI-000000</div>
+                <br>
+                <a href="index.html" class="btn-back">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+
+            <div class="form-footer" id="form-footer-note">
+                <div class="form-footer-note">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    Your information is private and used only for appointment scheduling.
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- Call Us -->
+            <div class="side-card">
+                <div class="side-card-header">
+                    <h3>Prefer to Call?</h3>
+                    <p>Speak to our team directly</p>
+                </div>
+                <div class="side-card-body">
+                    <div class="side-phone">
+                        <div class="side-ph-ico"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.73-.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.27 16.92z" />
+                            </svg></div>
+                        <div>
+                            <div class="side-ph-lbl">Appointments</div><a href="tel:+918884442161"
+                                class="side-ph-num">+91-888-444-2161</a>
+                        </div>
+                    </div>
+                    <div class="side-phone">
+                        <div class="side-ph-ico"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.73-.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.27 16.92z" />
+                            </svg></div>
+                        <div>
+                            <div class="side-ph-lbl">Enquiries</div><a href="tel:+918884442451"
+                                class="side-ph-num">+91-888-444-2451</a>
+                        </div>
+                    </div>
+                    <div class="side-phone">
+                        <div class="side-ph-ico"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.73-.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.27 16.92z" />
+                            </svg></div>
+                        <div>
+                            <div class="side-ph-lbl">Alternate</div><a href="tel:+918460260307"
+                                class="side-ph-num">+91-846-026-0307</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hospital Info -->
+            <div class="side-card">
+                <div class="side-card-header">
+                    <h3>Hospital Information</h3>
+                    <p>Location &amp; timings</p>
+                </div>
+                <div class="side-card-body">
+                    <div class="info-row">
+                        <div class="info-ico"><svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg></div>
+                        <div>
+                            <div class="info-lbl">Address</div>
+                            <div class="info-val">Beside S Mall, Sira Gate<br>Tumakuru – 572106</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-ico"><svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg></div>
+                        <div>
+                            <div class="info-lbl">OPD Hours</div>
+                            <div class="info-val">Mon – Sat: 9 AM – 7 PM<br>Emergency: 24 × 7</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialties Quick -->
+            <div class="side-card">
+                <div class="side-card-header">
+                    <h3>Our Specialties</h3>
+                    <p>Available departments</p>
+                </div>
+                <div class="side-card-body">
+                    <ul class="spec-list">
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Urology &amp; Nephrology</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Kidney Transplantation</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Kidney Stone Treatment</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Laser Prostate Surgery</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Gastroenterology &amp; Endoscopy</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>General &amp; Minimally Invasive Surgery</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pediatric Surgical Consultations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Emergency -->
+            <div class="emerg-card">
+                <div class="emerg-dot-big"></div>
+                <div>
+                    <div class="emerg-card-title">24/7 Emergency</div>
+                    <div class="emerg-card-body">For urgent or emergency medical needs, please call us directly rather
+                        than using the online form.</div>
+                    <div class="emerg-nums">
+                        <a href="tel:+918884442161">+91-888-444-2161</a>
+                        <a href="tel:+918884442451">+91-888-444-2451</a>
+                        <a href="tel:+918460260307">+91-846-026-0307</a>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">SACHI <span>Hospital</span></div>
+        <div class="footer-copy">&copy; 2025 SACHI Kidney &amp; Multi-Speciality Hospital, Tumkur.</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#specialties">Specialties</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="tel:+918884442161">Call Us</a>
+        </div>
+    </footer>
+
+    <script>
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pref-date').min = today;
+        document.getElementById('pref-date').value = today;
+
+        // Radio group logic
+        function initRadioGroup(groupId) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.querySelectorAll('.radio-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                });
+            });
+        }
+        function initCheckGroup(groupId) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.querySelectorAll('.check-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    opt.classList.toggle('selected');
+                });
+            });
+        }
+
+        initRadioGroup('patient-type');
+        initRadioGroup('specialty-group');
+        initRadioGroup('reports-group');
+        initCheckGroup('contact-pref');
+        initCheckGroup('terms-check-wrapper');
+
+        // Terms check
+        document.getElementById('terms-check').addEventListener('click', function () {
+            this.classList.toggle('selected');
+        });
+
+        // Time slots
+        document.querySelectorAll('.time-slot:not(.unavailable)').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                slot.classList.add('selected');
+            });
+        });
+
+        // Step navigation
+        let currentStep = 1;
+        function goToStep(step) {
+            // Basic validation step 1
+            if (step > 1 && currentStep === 1) {
+                const fname = document.getElementById('fname').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const age = document.getElementById('age').value.trim();
+                const gender = document.getElementById('gender').value;
+                if (!fname || !phone || !age || !gender) {
+                    alert('Please fill in all required fields (First Name, Mobile, Age, Gender) before continuing.');
+                    return;
+                }
+            }
+            // Basic validation step 2
+            if (step > 2 && currentStep === 2) {
+                const specialty = document.querySelector('#specialty-group .radio-opt.selected');
+                const date = document.getElementById('pref-date').value;
+                const visitType = document.getElementById('visit-type').value;
+                const timeSlot = document.querySelector('.time-slot.selected');
+                if (!specialty || !date || !visitType || !timeSlot) {
+                    alert('Please select a specialty, date, visit type and time slot before continuing.');
+                    return;
+                }
+                buildReview();
+            }
+            document.getElementById('step' + currentStep).style.display = 'none';
+            document.getElementById('step' + step).style.display = 'block';
+            updateStepIndicators(step);
+            currentStep = step;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateStepIndicators(active) {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById('step' + i + '-indicator');
+                el.className = 'step ' + (i < active ? 'done' : i === active ? 'active' : 'pending');
+            }
+        }
+
+        function buildReview() {
+            const fname = document.getElementById('fname').value;
+            const lname = document.getElementById('lname').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const specialty = document.querySelector('#specialty-group .radio-opt.selected')?.textContent.trim() || '—';
+            const date = document.getElementById('pref-date').value;
+            const visitType = document.getElementById('visit-type').options[document.getElementById('visit-type').selectedIndex]?.text || '—';
+            const timeSlot = document.querySelector('.time-slot.selected')?.textContent.trim() || '—';
+            const patientType = document.querySelector('#patient-type .radio-opt.selected')?.textContent.trim() || '—';
+
+            const rows = [
+                ['Patient Name', fname + ' ' + lname],
+                ['Mobile', phone],
+                ['Email', email || '—'],
+                ['Age / Gender', age + ' yrs / ' + (gender.charAt(0).toUpperCase() + gender.slice(1))],
+                ['Patient Type', patientType],
+                ['Specialty', specialty],
+                ['Date', new Date(date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })],
+                ['Time Slot', timeSlot],
+                ['Visit Type', visitType],
+            ];
+
+            let html = '<table style="width:100%;border-collapse:collapse">';
+            rows.forEach(([k, v]) => {
+                html += `<tr><td style="padding:.5rem .3rem;font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;width:38%;vertical-align:top">${k}</td><td style="padding:.5rem .3rem;font-size:.88rem;color:var(--ink);font-weight:500;border-bottom:1px solid var(--border)">${v}</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('review-box').innerHTML = html;
+        }
+
+        function submitForm() {
+            const terms = document.getElementById('terms-check').classList.contains('selected');
+            if (!terms) {
+                alert('Please confirm your details and agree to be contacted before submitting.');
+                return;
+            }
+            // Generate a reference number
+            const ref = 'SACHI-' + String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById('ref-num').textContent = 'Ref: ' + ref;
+
+            document.getElementById('form-main').style.display = 'none';
+            document.getElementById('form-footer-note').style.display = 'none';
+            document.getElementById('success-state').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+    </script>
+</body>
+
+</html>

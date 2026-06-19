@@ -152,12 +152,25 @@
         /* PAGE HERO */
         .page-hero {
             background: var(--ink);
-            padding: 70px 5vw 60px;
+            padding: 0;
             position: relative;
             overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 340px;
         }
 
-        .page-hero::before {
+        .page-hero-content {
+            padding: 70px 5vw 60px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .page-hero-content::before {
             content: '';
             position: absolute;
             top: -120px;
@@ -166,9 +179,10 @@
             height: 500px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(20, 168, 159, .12) 0%, transparent 70%);
+            pointer-events: none;
         }
 
-        .page-hero::after {
+        .page-hero-content::after {
             content: '';
             position: absolute;
             bottom: -80px;
@@ -177,6 +191,32 @@
             height: 300px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(184, 134, 42, .07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-hero-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 8s ease;
+        }
+
+        .page-hero-img:hover img {
+            transform: scale(1.04);
+        }
+
+        .page-hero-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(8,22,38,.55) 0%, rgba(8,22,38,.1) 100%);
         }
 
         .page-hero-inner {
@@ -1058,10 +1098,19 @@
             color: rgba(255, 255, 255, .8)
         }
 
-        /* RESPONSIVE */
+        /* ============================
+           RESPONSIVE – FULL COVERAGE
+           Tablet:  601px–900px
+           Mobile:  ≤600px
+           Small:   ≤480px
+           ============================= */
+
+        /* TABLET: 601px – 900px */
         @media(max-width:900px) {
             .main-layout {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
+                padding: 40px 5vw;
+                gap: 2rem
             }
 
             .sidebar {
@@ -1088,15 +1137,169 @@
             .footer-links {
                 justify-content: center
             }
+
+            .page-hero {
+                grid-template-columns: 1fr;
+                min-height: 260px
+            }
+
+            .page-hero-img {
+                display: none
+            }
+
+            .page-hero-content {
+                padding: 60px 5vw
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(4, 1fr)
+            }
+
+            .form-card-header {
+                padding: 1.5rem 1.5rem
+            }
+
+            .form-body {
+                padding: 1.5rem
+            }
         }
 
-        @media(max-width:500px) {
-            .time-grid {
-                grid-template-columns: repeat(3, 1fr)
+        /* MOBILE: ≤600px */
+        @media(max-width:600px) {
+            .main-layout {
+                padding: 30px 4vw;
+                gap: 1.5rem
             }
 
             .form-row.triple {
                 grid-template-columns: 1fr
+            }
+
+            .page-hero {
+                padding: 50px 4vw
+            }
+
+            .page-hero h1 {
+                font-size: clamp(1.8rem, 7vw, 2.4rem)
+            }
+
+            .page-hero p {
+                font-size: .88rem
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .radio-group {
+                gap: .5rem
+            }
+
+            .step-label {
+                font-size: .65rem
+            }
+
+            .form-card-header h2 {
+                font-size: 1.3rem
+            }
+
+            .form-section-title {
+                font-size: .8rem
+            }
+
+            .btn-submit {
+                width: 100%;
+                justify-content: center;
+                font-size: .9rem;
+                padding: .75rem 1.2rem
+            }
+
+            .side-card {
+                padding: 1.2rem 1.3rem
+            }
+
+            .emerg-card {
+                padding: 1.2rem 1.3rem
+            }
+
+            footer {
+                padding: 1.5rem 4vw;
+                gap: .6rem
+            }
+
+            .breadcrumb {
+                padding: .5rem 4vw
+            }
+        }
+
+        /* SMALL MOBILE: ≤480px */
+        @media(max-width:480px) {
+            nav {
+                padding: 0 4vw;
+                height: 62px
+            }
+
+            .logo-name {
+                font-size: 1rem
+            }
+
+            .logo-sub {
+                font-size: .6rem
+            }
+
+            .main-layout {
+                padding: 24px 4vw
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .form-steps {
+                gap: .5rem
+            }
+
+            .step-line {
+                min-width: 24px
+            }
+
+            .check-group {
+                flex-direction: column;
+                gap: .5rem
+            }
+
+            .radio-group {
+                gap: .4rem
+            }
+
+            .radio-opt,
+            .check-opt {
+                font-size: .82rem;
+                padding: .55rem .7rem
+            }
+
+            .success-overlay {
+                padding: 2rem 1.2rem
+            }
+
+            .success-circle {
+                width: 64px;
+                height: 64px
+            }
+
+            .success-overlay h3 {
+                font-size: 1.4rem
+            }
+        }
+
+        /* ULTRA-WIDE DESKTOP: ≥1400px */
+        @media(min-width:1400px) {
+            .main-layout {
+                padding: 80px 8vw
+            }
+
+            .page-hero {
+                padding: 90px 8vw
             }
         }
 
@@ -1106,6 +1309,7 @@
                 transition: none !important
             }
         }
+
     /* MOBILE MENU CSS */
     .menu-toggle {
         display: none;
@@ -1236,11 +1440,17 @@
 
     <!-- PAGE HERO -->
     <div class="page-hero">
-        <div class="page-hero-inner">
-            <div class="hero-badge"><span class="hero-dot"></span> Online Booking</div>
-            <h1>Book Your <span>Appointment</span></h1>
-            <p>Fill in the form below and our team will confirm your appointment within 2 hours. For urgent care, call
-                us directly — we're available 24/7.</p>
+        <div class="page-hero-content">
+            <div class="page-hero-inner">
+                <div class="hero-badge"><span class="hero-dot"></span> Online Booking</div>
+                <h1>Book Your <span>Appointment</span></h1>
+                <p>Fill in the form below and our team will confirm your appointment within 2 hours. For urgent care, call
+                    us directly &mdash; we're available 24/7.</p>
+            </div>
+        </div>
+        <div class="page-hero-img">
+            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=900&q=80&auto=format&fit=crop"
+                alt="Doctor ready to consult patients at Pavana Hospital" loading="eager">
         </div>
     </div>
 
